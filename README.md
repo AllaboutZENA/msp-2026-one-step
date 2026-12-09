@@ -139,6 +139,7 @@ iOS 시뮬레이터는 맥의 네트워크를 공유하므로 `http://localhost:
 - Repository: [msp-2026-one-step](https://github.com/AllaboutZENA/msp-2026-one-step)
 - Projects: [마감한칸 개발 보드](https://github.com/users/AllaboutZENA/projects/3)
 - Wiki: [설계 문서](https://github.com/AllaboutZENA/msp-2026-one-step/wiki)
+- 발표 자료: [최종 발표 (v1.0.0)](docs/presentations/final-v1.0.0.pdf) · [중간 발표 (v0.1.0)](docs/presentations/midterm-v0.1.0.pdf)
 - Release: [v1.0.0](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v1.0.0) (최종 안정본, 시연 영상 첨부) · [v0.1.0-midterm](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v0.1.0-midterm) (중간 발표)
 
 개인 기여와 AI 보조 사용은 실제 작업·수정·검증 내역에 맞춰 [기여 기록 틀](docs/contributions/TEMPLATE.md)에 기록합니다.
