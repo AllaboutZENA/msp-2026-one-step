@@ -61,6 +61,7 @@ curl http://127.0.0.1:3001/health/db
 
 # 서버 배포 (develop 기준)
 scp infra/ec2/setup-server.sh magam-dev:~ && ssh magam-dev 'bash ~/setup-server.sh develop'
+# 릴리스 태그로 배포: ... 'bash ~/setup-server.sh v1.0.0'  (2026-12-09 현재 서버는 v1.0.0)
 
 # 운영 확인
 ssh magam-dev 'systemctl status magam-api --no-pager; journalctl -u magam-api -n 50 --no-pager'

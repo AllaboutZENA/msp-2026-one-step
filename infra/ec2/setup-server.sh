@@ -76,8 +76,14 @@ log "code: $REF"
 if [ ! -d "$APP_DIR/.git" ]; then
   sudo -u "$APP_USER" git clone -q "$REPO_URL" "$APP_DIR"
 fi
-sudo -u "$APP_USER" git -C "$APP_DIR" fetch -q origin
-sudo -u "$APP_USER" git -C "$APP_DIR" checkout -q --detach "origin/$REF"
+sudo -u "$APP_USER" git -C "$APP_DIR" fetch -q --tags origin
+# A branch name deploys its latest commit; a tag (e.g. v1.0.0) deploys that release.
+if sudo -u "$APP_USER" git -C "$APP_DIR" rev-parse -q --verify "origin/$REF" >/dev/null; then
+  TARGET="origin/$REF"
+else
+  TARGET="$REF"
+fi
+sudo -u "$APP_USER" git -C "$APP_DIR" checkout -q --detach "$TARGET"
 sudo -u "$APP_USER" git -C "$APP_DIR" log -1 --format='deployed %h %s'
 
 log "API build and migrations"
