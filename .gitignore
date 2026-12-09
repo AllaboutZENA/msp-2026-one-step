@@ -37,3 +37,7 @@ credentials.json
 *.ipa
 
 # Dependencies are reproducible; commit package-lock.json when generated.
+
+# iCloud Desktop sync creates "name 2.ext" conflict copies inside the repo; never commit them.
+* 2.*
+* 2
