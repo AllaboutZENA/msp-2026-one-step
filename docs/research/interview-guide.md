@@ -1,5 +1,7 @@
 # 학생 인터뷰 · 사용성 테스트 진행 질문지
 
+> **보관용 문서**: 학생 사용성 확인은 2026-12-09 팀 결정으로 이번 프로젝트 범위에서 제외했습니다(진행하지 않음, [#3](https://github.com/AllaboutZENA/msp-2026-one-step/issues/3)). 아래 내용은 준비했던 진행 자료이며 결과는 없습니다.
+
 관련 Issue: [#3 학생의 과제 관리 불편과 MVP 요구사항 확인](https://github.com/AllaboutZENA/msp-2026-one-step/issues/3) · 요구사항 [Requirements](../wiki/Requirements.md) · 기록표 [observation-sheet.md](observation-sheet.md) · 종합 [synthesis.md](synthesis.md)
 
 시간이 부족하면 1인 10분짜리 [간소화 버전](lite-guide.md)(A3 + 필수 과제 B1–B4 + C4·C5)으로 진행합니다.
