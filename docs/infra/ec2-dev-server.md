@@ -50,7 +50,7 @@
 - 비밀 값: DB 비밀번호는 서버에서 `openssl rand`로 생성해 `/etc/magam-hankan/api.env`(root:magam 640)에만 저장. 출력·커밋하지 않음.
 - DB 역할 `magam_app`: superuser·createdb·createrole 없음, 자기 DB 소유자. PUBLIC의 DB 접근 회수.
 - 서비스: `infra/ec2/magam-api.service` — `Restart=on-failure`, `ProtectSystem=strict` 등 기본 격리.
-- 백업: `/usr/local/sbin/magam-backup` 매일 18:30 UTC(03:30 KST), `/var/backups/magam-hankan`(root 700)에 `pg_dump -Fc` 7개 보관. **같은 서버 안의 백업**이므로 큰 변경 전에는 맥으로 내려받습니다.
+- 백업: `/usr/local/sbin/magam-backup` 매일 18:30 UTC(03:30 KST), `/var/backups/magam-hankan`(root 700)에 `pg_dump -Fc` 7개 보관. 서버 밖 보관(2026-12-09~): 개발자 맥에서 `bash infra/ec2/pull-backup.sh`를 실행하면 최신 백업을 `~/magam-hankan-backups/`(700, iCloud 동기화 밖)에 복사합니다. 로컬 임시 DB에 복원해 행 수를 출력하고, 8개까지만 남깁니다. 큰 변경 전과 매주 1회 실행합니다.
 
 ## 사용 방법
 
@@ -65,8 +65,8 @@ scp infra/ec2/setup-server.sh magam-dev:~ && ssh magam-dev 'bash ~/setup-server.
 # 운영 확인
 ssh magam-dev 'systemctl status magam-api --no-pager; journalctl -u magam-api -n 50 --no-pager'
 
-# 백업 내려받기
-ssh magam-dev 'sudo cat "$(sudo ls -1t /var/backups/magam-hankan/*.dump | head -1)"' > magam_hankan-backup.dump
+# 백업을 맥으로 가져오고 복원 확인 (서버 밖 보관)
+bash infra/ec2/pull-backup.sh
 ```
 
 앱(시뮬레이터·실제 휴대폰)에서 서버를 쓰려면 `apps/mobile/.env.local`의 `EXPO_PUBLIC_API_BASE_URL`을 HTTPS 주소로 두고 `npx expo start --clear`로 다시 시작합니다(셸 환경 변수보다 `.env.local`이 우선). HTTPS 이전에 쓰던 SSH 터널(`http://localhost:3001`)은 서버 내부 확인용으로 남겨 둡니다.
@@ -83,6 +83,7 @@ ssh magam-dev 'sudo cat "$(sudo ls -1t /var/backups/magam-hankan/*.dump | head -
 | 맥 → SSH 터널 → API → DB | 200 |
 | 서버 재부팅 후 | postgresql·magam-api 자동 시작, `/health/db` 200 |
 | 백업 실행 → 임시 DB로 복원 | 테이블 4개·마이그레이션 기록 복원 확인 후 임시 DB 삭제 |
+| 서버 밖 백업 (2026-12-09) | `pull-backup.sh`로 12/08 백업을 맥에 복사 → 로컬 임시 DB 복원: users 4 · assignments 10 · subtasks 2 (운영 DB와 같음) |
 | `api.env` 권한 · 로그에 접속 문자열 | 640 root:magam · 0건 |
 | iPhone 16 시뮬레이터 → 터널 → EC2 | API 정상, DB "PostgreSQL 18.6 (Ubuntu …)" 표시 |
 
@@ -102,4 +103,4 @@ ssh magam-dev 'sudo cat "$(sudo ls -1t /var/backups/magam-hankan/*.dump | head -
 ## 아직 하지 않은 것
 
 - 실제 휴대폰에서 HTTPS 서버 연결 확인 (#14, #5)
-- 서버 밖 백업 보관, 개발자별 서버 작업 폴더·계정(현재 `ubuntu` 한 계정과 키 하나), 비용 알림(Budgets).
+- 개발자별 서버 작업 폴더·계정(현재 `ubuntu` 한 계정과 키 하나), 비용 알림(Budgets).
