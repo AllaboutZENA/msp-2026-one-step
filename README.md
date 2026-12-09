@@ -2,7 +2,7 @@
 
 대학생이 과제를 작은 할 일로 나누고 마감과 진행률을 확인하는 개인용 모바일 앱입니다.
 
-> 상태: **중간 발표 안정본 (2026-10, [`v0.1.0-midterm`](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v0.1.0-midterm))**. 회원가입·로그인, 과제 등록·조회·수정·삭제, 마감순 목록·지연 표시, 과목 필터, 제출 완료가 iOS 앱 ↔ EC2 HTTPS API ↔ PostgreSQL에서 동작합니다. 2026-10-29: 세부 작업 체크리스트와 진행률을 추가했습니다. 2026-11-12: 마감 하루 전 로컬 알림을 추가했습니다.
+> 상태: **최종 안정본 (2026-12, [`v1.0.0`](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v1.0.0))**. 요구사항 R01–R08을 모두 구현했습니다. 회원가입·로그인, 과제 등록·조회·수정·삭제, 마감순 목록·지연 표시, 과목 필터, 세부 작업과 진행률, 제출 완료, 마감 하루 전 로컬 알림이 실제 iPhone(iOS 26) ↔ EC2 HTTPS API ↔ PostgreSQL에서 동작합니다. 검증: API 자동 테스트 29개, 앱 단위 테스트 9개, 앱 E2E 6종, [Test-Plan](docs/wiki/Test-Plan.md) T01–T15 통과. 이전 안정본: [`v0.1.0-midterm`](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v0.1.0-midterm).
 
 ## 빠른 실행
 
@@ -102,6 +102,15 @@ EC2 개발 서버 사용법(SSH 터널, 배포 명령)은 [docs/infra/ec2-dev-se
 
 iOS 시뮬레이터는 맥의 네트워크를 공유하므로 `http://localhost:3000`으로 로컬 API에 접근합니다. 실제 휴대폰에서 `localhost`는 휴대폰 자신이므로 맥의 LAN IP나 EC2 HTTPS 주소를 사용합니다. `EXPO_PUBLIC_*` 값은 앱에 포함되므로 비밀번호·키를 넣지 않습니다.
 
+## 알려진 한계 (v1.0.0)
+
+- **사용자 검증**: 학생 사용성 확인은 질문지·기록표만 준비했고 아직 진행하지 않았습니다([#3](https://github.com/AllaboutZENA/msp-2026-one-step/issues/3), [간소화 버전](docs/research/lite-guide.md)). 문제 정의는 가설 단계입니다.
+- **기기**: 실제 iPhone(iOS 26)과 iOS 18 시뮬레이터에서 확인했습니다. Android는 확인하지 않았습니다.
+- **배포 형태**: Expo Go로 실행합니다. 앱스토어 배포와 개발 빌드는 범위 밖입니다.
+- **알림**: 휴대폰 로컬 알림만 씁니다. 예약은 앱에서 목록을 불러올 때 맞춰지므로, 다른 기기에서 마감을 바꾸면 이 기기에서 앱을 열어야 반영됩니다.
+- **서버**: EC2 한 대(정식 도메인 없이 sslip.io)입니다. 백업은 서버에 매일 7개, 개발자 맥에 수동으로 보관합니다(`infra/ec2/pull-backup.sh`).
+- **계정**: 비밀번호 재설정·이메일 인증은 없습니다.
+
 ## Roadmap
 
 | 기간 | 목표 |
@@ -130,7 +139,7 @@ iOS 시뮬레이터는 맥의 네트워크를 공유하므로 `http://localhost:
 - Repository: [msp-2026-one-step](https://github.com/AllaboutZENA/msp-2026-one-step)
 - Projects: [마감한칸 개발 보드](https://github.com/users/AllaboutZENA/projects/3)
 - Wiki: [설계 문서](https://github.com/AllaboutZENA/msp-2026-one-step/wiki)
-- Release: [v0.1.0-midterm](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v0.1.0-midterm) (중간 발표 안정본, 시연 영상 첨부)
+- Release: [v1.0.0](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v1.0.0) (최종 안정본, 시연 영상 첨부) · [v0.1.0-midterm](https://github.com/AllaboutZENA/msp-2026-one-step/releases/tag/v0.1.0-midterm) (중간 발표)
 
 개인 기여와 AI 보조 사용은 실제 작업·수정·검증 내역에 맞춰 [기여 기록 틀](docs/contributions/TEMPLATE.md)에 기록합니다.
 

@@ -119,7 +119,10 @@ export default function SettingsScreen() {
         <Text style={styles.section}>서버 연결</Text>
         <StatusRow label="API" result={apiStatus} />
         <StatusRow label="DB" result={dbStatus} />
-        <Text style={styles.muted}>{API_BASE_URL ?? 'API 주소 미설정'}</Text>
+        {/* The deployed address embeds the server IP; show it only for local development. */}
+        <Text style={styles.muted}>
+          {!API_BASE_URL ? 'API 주소 미설정' : API_BASE_URL.startsWith('https://') ? 'HTTPS 보안 연결 · AWS 서버' : API_BASE_URL}
+        </Text>
         <Button label="다시 확인" variant="secondary" onPress={runChecks} />
       </View>
 
