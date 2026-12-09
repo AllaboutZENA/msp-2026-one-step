@@ -1,5 +1,7 @@
 # 관찰 기록표 (참가자 1명당 1부)
 
+> **보관용 문서**: 학생 사용성 확인은 2026-12-09 팀 결정으로 이번 프로젝트 범위에서 제외했습니다(진행하지 않음, [#3](https://github.com/AllaboutZENA/msp-2026-one-step/issues/3)). 아래 내용은 준비했던 진행 자료이며 결과는 없습니다.
+
 질문과 과제 문장은 [interview-guide.md](interview-guide.md)에 있습니다. 인쇄용 PDF는 팀 제출 폴더에 따로 둡니다. 이 문서는 기록 항목의 기준입니다. 실제 결과는 참가자별 파일(`docs/research/results/P1.md` 등)에 이 형식대로 옮깁니다.
 
 ## 기본 정보
